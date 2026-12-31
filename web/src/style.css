@@ -6,12 +6,17 @@
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 .cd-actions{margin-top:16px}.cd-form{display:grid;gap:12px;margin-top:18px}.theme-select{width:auto;min-width:120px}
 [hidden]{display:none!important}
-#gate{width:min(400px,92vw);margin:10vh auto;padding:26px}
+html{background:var(--bg)}
+body:has(> #gate:not([hidden])){display:flex;flex-direction:column;padding:24px 16px;padding-block:max(24px,env(safe-area-inset-top)) max(24px,env(safe-area-inset-bottom))}
+#gate{width:min(400px,100%);margin:auto;flex:none;padding:clamp(18px,5vw,26px)}
+#gate img{display:block;border-radius:12px;margin-bottom:10px}
+#entry .activation{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+#entry input::placeholder{color:var(--muted);opacity:1}
 #entry:not([hidden]),#control[open]{display:grid;gap:16px;margin-top:18px}
-#activate{width:auto;height:auto;vertical-align:middle}
+#activate{width:20px;height:20px;min-height:0;flex:none;padding:0;margin:0;accent-color:var(--accent);cursor:pointer}
 #control summary{cursor:pointer;font-weight:650;padding:12px 0}
 #control button,#legacy{margin:6px 0}
 #result{overflow-wrap:anywhere;font-weight:600;user-select:all}
 #sync:empty,#result:empty{display:none}
-#feedback{color:var(--muted);font-size:.92rem}
+#feedback{margin-top:12px;color:var(--muted);font-size:.92rem}
 #private:has(#page:empty) nav{display:none}
