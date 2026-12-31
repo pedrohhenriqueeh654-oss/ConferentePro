@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b192c">
+  <meta name="description" content="Controle de demandas, prazos e vencidos do CD.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" href="./icon-192.png">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="stylesheet" href="./style.css?v=__VERSION__">
+  <title>Conferente Pro</title>
+</head>
+<body>
+  <a class="skip" href="#main">Ir ao conteúdo</a>
+  <aside class="sidebar">
+    <div class="brand"><img src="./icon-192.png" alt="" width="42" height="42"><div>Conferente<strong>Pro</strong><small>Controle operacional</small></div></div>
+    <nav aria-label="Navegação principal">
+      <button data-page="home" class="nav active"><span class="nav-icon" aria-hidden="true">▦</span>Início</button>
+      <button data-page="tasks" class="nav"><span class="nav-icon" aria-hidden="true">☷</span>Demandas</button>
+      <button data-page="cd" class="nav"><span class="nav-icon" aria-hidden="true">▣</span>Vencidos CD</button>
+      <button data-page="settings" class="nav"><span class="nav-icon" aria-hidden="true">⚙</span>Ajustes</button>
+    </nav>
+    <div class="sidebar-footer"><span class="dot"></span> Armazenamento local</div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar">
+      <div class="mobile-brand"><img src="./icon-192.png" alt="" width="34" height="34"><strong>Conferente<span>Pro</span></strong></div>
+      <span class="desktop-heading">Área operacional</span>
+      <div class="top-actions"><span id="connection" class="connection"><span class="dot"></span> Online</span><button id="install-top" class="secondary" hidden>Instalar app</button><button id="theme" class="icon-button" aria-label="Alternar tema" title="Alternar tema">◐</button></div>
+    </header>
+    <main id="main" tabindex="-1">
+      <div id="storage-alert" class="notice warning" hidden>Não foi possível acessar o armazenamento local. Não cadastre dados até resolver o problema.</div>
+      <div id="update-alert" class="notice" hidden>Atualização disponível. Salve o formulário antes de atualizar. <button data-action="reload" class="secondary">Atualizar</button></div>
+      <div id="page"></div>
+    </main>
+  </div>
+  <dialog id="task-dialog" aria-labelledby="dialog-title">
+    <form id="task-form">
+      <div class="dialog-heading"><div><h2 id="dialog-title">Nova demanda</h2><p>Organize os detalhes e acompanhe o prazo.</p></div><button class="icon-button" type="button" data-action="close-dialog" aria-label="Fechar">×</button></div>
+      <input type="hidden" name="id">
+      <label>Título<input name="titulo" required maxlength="160" placeholder="Ex.: Conferir nota fiscal"></label>
+      <div class="form-grid"><label>Categoria<select name="categoria" required></select></label><label>Prioridade<select name="prioridade" required></select></label></div>
+      <div class="form-grid"><label>Prazo<input type="date" name="prazo" required></label><label>Status<select name="status" required></select></label></div>
+      <div class="form-grid"><label>Responsabilidade<select name="responsabilidade" required></select></label><label>Setor<input name="setorRelacionado" maxlength="100" placeholder="Ex.: Estoque"></label></div>
+      <label>Responsável externo<input name="responsavelExterno" maxlength="100" placeholder="Opcional"></label>
+      <label>Descrição<textarea name="descricao" rows="3" maxlength="2000" placeholder="Informações sobre a demanda"></textarea></label>
+      <label>Observações<textarea name="observacoes" rows="2" maxlength="2000" placeholder="Retornos ou pendências"></textarea></label>
+      <section id="history-section" hidden><h3>Histórico da demanda</h3><ol id="history-list" class="timeline"></ol></section>
+      <div class="dialog-footer"><button type="button" class="danger" id="delete-task" data-action="delete-task" hidden>Excluir</button><button type="button" class="secondary" data-action="close-dialog">Cancelar</button><button class="primary" type="submit">Salvar demanda</button></div>
+    </form>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <input type="file" id="backup-file" accept="application/json,.json" hidden>
+  <script type="module" src="./app.js?v=__VERSION__"></script>
+</body>
+</html>

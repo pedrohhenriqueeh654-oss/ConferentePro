@@ -1,0 +1,18 @@
+{
+  "id": "./",
+  "name": "Conferente Pro",
+  "short_name": "Conferente",
+  "description": "Controle operacional: demandas, prazos e vencidos do CD.",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b192c",
+  "theme_color": "#0b192c",
+  "icons": [
+    {"src":"./icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+    {"src":"./icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"},
+    {"src":"./icon-maskable.png","sizes":"512x512","type":"image/png","purpose":"maskable"}
+  ]
+}
