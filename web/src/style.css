@@ -5,3 +5,13 @@
 @media(max-width:680px){.workspace{margin-left:0}.sidebar{height:calc(64px + env(safe-area-inset-bottom));width:100%;bottom:0;top:auto;padding:0 6px env(safe-area-inset-bottom);box-shadow:0 -3px 20px #0610201c}.brand,.sidebar-footer{display:none}.sidebar nav{display:grid;grid-template-columns:repeat(4,1fr);gap:0;height:100%}.nav{padding:7px 0;min-height:58px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;font-size:11px;border-radius:0;white-space:nowrap}.nav.active{box-shadow:inset 0 3px var(--accent);background:transparent}.nav-icon{font-size:22px}.topbar{padding:10px 15px;min-height:59px;background:var(--nav);color:white;border:0}.mobile-brand{display:flex;align-items:center;gap:8px;font-size:17px;letter-spacing:-.4px}.desktop-heading{display:none}.top-actions{gap:8px}.connection{color:#c4d1e2;font-size:0;gap:0}.connection .dot{width:9px;height:9px}.topbar .icon-button{width:34px;height:34px;min-height:34px;background:#223249;color:white;border-color:#374962}.topbar .secondary{padding:8px;font-size:12px;min-height:34px;background:#223249;color:white;border-color:#374962}main{padding:23px 14px 100px}.heading{gap:10px;margin-bottom:18px;align-items:center}.heading .primary{font-size:13px;padding:10px 11px}.heading h1{font-size:26px}.heading p{font-size:12px}.stats{gap:9px;margin-bottom:14px}.stat{padding:13px;min-height:92px}.stat-value{font-size:29px}.panel{padding:15px}.notice{align-items:flex-start;flex-wrap:wrap}.dashboard-columns{gap:0}.dialog-footer{position:sticky;bottom:0;background:var(--surface)}#task-form{padding:16px}.form-grid{gap:8px}.settings-row{flex-wrap:wrap}.filters{gap:8px}.task-main{padding:11px}.period-row{flex-wrap:wrap}#toast{bottom:calc(76px + env(safe-area-inset-bottom));left:12px;right:12px;max-width:none}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 .cd-actions{margin-top:16px}.cd-form{display:grid;gap:12px;margin-top:18px}.theme-select{width:auto;min-width:120px}
+[hidden]{display:none!important}
+#gate{width:min(400px,92vw);margin:10vh auto;padding:26px}
+#entry:not([hidden]),#control[open]{display:grid;gap:16px;margin-top:18px}
+#activate{width:auto;height:auto;vertical-align:middle}
+#control summary{cursor:pointer;font-weight:650;padding:12px 0}
+#control button,#legacy{margin:6px 0}
+#result{overflow-wrap:anywhere;font-weight:600;user-select:all}
+#sync:empty,#result:empty{display:none}
+#feedback{color:var(--muted);font-size:.92rem}
+#private:has(#page:empty) nav{display:none}

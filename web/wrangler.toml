@@ -1,0 +1,8 @@
+name = "conferentepro"
+pages_build_output_dir = "./dist"
+compatibility_date = "2026-01-01"
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "conferente-pro"
+database_id = "5699cf1a-76b0-4b00-95b5-94ddd3bba531"
